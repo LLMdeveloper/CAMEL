@@ -1,0 +1,35 @@
+# CAMEL Framework Configuration
+
+model:
+  name: "meta-llama/Meta-Llama-3-8B-Instruct"
+  load_in_4bit: true
+  bnb_4bit_quant_type: "nf4"
+  bnb_4bit_use_double_quant: true
+  bnb_4bit_compute_dtype: "bfloat16"
+
+lora:
+  r: 16
+  alpha: 32
+  dropout: 0.1
+  target_modules:
+    - "q_proj"
+    - "v_proj"
+    - "k_proj"
+    - "o_proj"
+    - "gate_proj"
+    - "up_proj"
+    - "down_proj"
+
+training:
+  batch_size: 4
+  gradient_accumulation_steps: 4
+  epochs: 5
+  learning_rate: 2.0e-4
+  max_length: 512
+  warmup_ratio: 0.1
+  aux_loss_weight: 0.2
+  seed: 42
+
+data:
+  path: "./data/emerald_data_final.csv"
+  test_size: 0.3
